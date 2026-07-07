@@ -10,6 +10,15 @@ subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
 
+// The Rust (cargokit) modules choke on this project's non-ASCII path: cargo
+// canonicalizes the subst alias back to the real path and the mingw linker
+// then fails on it. Redirect only these build dirs to a plain ASCII location.
+subprojects {
+    if (project.name == 'rust_lib_localsend_app' || project.name == 'rhttp') {
+        project.buildDir = "C:/lsbuild/${project.name}"
+    }
+}
+
 // temporary fix to keep using device_apps
 // https://stackoverflow.com/questions/69033022/message-error-resource-androidattr-lstar-not-found
 subprojects {
