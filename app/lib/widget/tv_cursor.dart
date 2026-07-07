@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/gestures.dart';
@@ -138,7 +139,7 @@ class _TvCursorState extends State<TvCursor> with SingleTickerProviderStateMixin
     if (!_ticker.isActive) {
       _lastTick = null;
       _speed = _baseSpeed;
-      _ticker.start();
+      unawaited(_ticker.start());
     }
   }
 
